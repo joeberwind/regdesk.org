@@ -124,14 +124,14 @@ def test_the_switch_can_call_a_hosted_model(loaded, monkeypatch):
 
     def post(url, **kwargs):
         sent.update(url=url, **kwargs)
-        return httpx.Response(200, json={"choices": [{"message": {"content": "Hosted draft [1]"}}]},
+        return httpx.Response(200, json={"choices": [{"message": {"content": "Hosted draft"}}]},
                               request=httpx.Request("POST", url))
 
     for name, value in {"llm_provider": "hosted", "hosted_url": "https://ai.example/v1",
                         "hosted_model": "m", "hosted_key": "k"}.items():
         monkeypatch.setattr(settings, name, value)
     monkeypatch.setattr(llm_provider.httpx, "post", post)
-    assert generate("memo", "juniper_quay").text == "Hosted draft [1]"
+    assert generate("memo", "juniper_quay").text == "Hosted draft"
     assert sent["url"] == "https://ai.example/v1/chat/completions" and sent["json"]["temperature"] == 0
 
 

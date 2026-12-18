@@ -1,0 +1,4 @@
+consultants: [consultant@example.com]
+client_domains:
+  juniperquay.example: juniper_quay
+  tallowridge.example: tallow_ridge

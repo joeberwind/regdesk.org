@@ -11,6 +11,7 @@ history.jsonl
 *.pdf
 *.xlsx
 *.csv
+!sample/text/**/*.csv
 *.gguf
 models/
 logs/

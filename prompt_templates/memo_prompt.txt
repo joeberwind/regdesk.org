@@ -19,4 +19,6 @@ Passages:
 
 Request: {question}
 
+Before you write: every sentence and every bullet must end with the number of its passage, like this: "Branches are inspected once a year [3]." Leave out general advice and anything else the passages don't say.
+
 Risk memo:

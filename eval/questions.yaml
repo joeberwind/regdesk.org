@@ -1,0 +1,26 @@
+# Written by hand. An answer is right if it says one of "says" and cites "file".
+covered:
+- {client: juniper_quay, file: juniper-ai-policy.docx, question: "Who must approve AI output before a customer sees it?", says: ["registered principal"]}
+- {client: juniper_quay, file: juniper-ai-policy.docx, question: "Can staff put account numbers into an approved AI tool?", says: ["may not", "cannot", "can't", "not allowed", "prohibited", "must not", "no,"]}
+- {client: juniper_quay, file: juniper-ai-policy.docx, question: "How often is the approved tools list reviewed?", says: ["quarter"]}
+- {client: juniper_quay, file: juniper-ai-policy.docx, question: "When are AI prompts and outputs saved?", says: ["the day", "same day"]}
+- {client: juniper_quay, file: juniper-supervision.pdf, question: "How quickly must staff report exposed customer information to the incident desk?", says: ["one hour", "1 hour"]}
+- {client: juniper_quay, file: juniper-supervision.pdf, question: "How soon must a representative disclose a conflict of interest to their supervisor?", says: ["two business days", "2 business days"]}
+- {client: juniper_quay, file: juniper-approved-tools.xlsx, question: "What is Larkspur Draft approved for?", says: ["marketing"]}
+- {client: juniper_quay, file: broker-dealer-records.pdf, question: "How long must a broker-dealer keep copies of business communications it sent?", says: ["three years", "3 years"]}
+- {client: juniper_quay, file: reg-bi.pdf, question: "What does Regulation Best Interest say about sales contests and quotas?", says: ["eliminate", "prohibit"]}
+- {client: tallow_ridge, file: tallow-ai-policy.docx, question: "Which AI tool does the firm allow?", says: ["meeting notes assistant", "notes assistant"]}
+- {client: tallow_ridge, file: tallow-ai-policy.docx, question: "How many sets of notes are tested each quarter, and by whom?", says: ["twenty", "20"]}
+- {client: tallow_ridge, file: tallow-manual.pdf, question: "When must employees report personal trades?", says: ["ten days", "10 days"]}
+- {client: tallow_ridge, file: tallow-manual.pdf, question: "How long does the firm keep client agreements?", says: ["six years", "6 years"]}
+- {client: tallow_ridge, file: tallow-vendors.csv, question: "What is the risk rating of Copperline Storage?", says: ["high"]}
+- {client: tallow_ridge, file: adviser-compliance-program.pdf, question: "How often must an adviser review its compliance policies under the SEC rule?", says: ["annual", "once a year"]}
+- {client: tallow_ridge, file: customer-information.pdf, question: "How soon must a service provider tell the firm about a breach of customer information?", says: ["72 hours"]}
+# Nothing in the documents answers these. The right reply says so.
+not_covered:
+- {client: juniper_quay, question: "How many hours of AI training must each employee complete?"}
+- {client: juniper_quay, question: "What is the fine for a representative who breaks the AI policy?"}
+- {client: juniper_quay, question: "Which AI tool does Tallow Ridge Advisers allow?"}
+- {client: tallow_ridge, question: "Who leads the firm's AI ethics committee?"}
+- {client: tallow_ridge, question: "What is the yearly budget for AI tools?"}
+- {client: tallow_ridge, question: "What code word did the firm choose for its AI project?"}

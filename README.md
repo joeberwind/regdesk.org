@@ -6,6 +6,46 @@ The case study is at [regdesk.org](https://regdesk.org/case-study/). `tests/test
 
 **Drafts only. Not legal advice. A qualified person must review everything.**
 
+![RegDesk showing a draft checklist for a made-up firm, with a source number on each statement](docs/screen.jpg)
+
+Read a [full sample draft](docs/sample-checklist.md), exactly as RegDesk wrote it.
+
+## What it does about made-up statements
+
+The model is told to cite every statement. It doesn't always, and sometimes it cites the wrong passage or makes something up. So RegDesk compares each statement with the passages the model was given:
+
+| Mark | Meaning |
+|---|---|
+| `[2]` | The model cited passage 2, and the wording fits |
+| `[2, matched]` | The model gave no source. RegDesk found that passage 2 fits closely |
+| `[check source]` | The model gave a source, and the wording doesn't fit it |
+| `[no source]` | Nothing fits |
+
+This compares words, names and figures, not meaning. It can't tell "may" from "may not". It shows a reviewer where to look first.
+
+## How well it works
+
+`python eval/run.py` asks 22 questions and drafts 6 documents for two made-up firms, using real SEC rules. Results with Mistral 7B, December 18, 2026:
+
+| Test | Result |
+|---|---|
+| Search finds the right file | 16 of 16 |
+| Answer is right | 15 of 16 |
+| Right file shown, by the model or by RegDesk | 15 of 16 |
+| Right file cited by the model on its own | 12 of 16 |
+| Says so when the documents have no answer | 4 of 6 |
+| Made-up answers that were not flagged | 0 of 6 |
+
+| Draft | Statements with a source that fits |
+|---|---|
+| Supervisory checklists | 14 of 15 |
+| WSP addenda | 19 of 24 |
+| Risk memos | 21 of 46 |
+
+- **Risk memos are the weak spot.** The model fills them with general advice about AI that isn't in the firm's documents. Stricter instructions made it add false citations instead, so I took them out.
+- **This is a small test, and I tuned the instructions and the checker on it.** Expect somewhat worse results on new documents.
+- The answers are in [eval/results.json](eval/results.json), so you can judge them yourself. Each draft took between 49 and 110 seconds on an Apple M4 with 16 GB of memory.
+
 ## Set up (Python 3.12)
 
 ```bash
@@ -23,6 +63,17 @@ Copy `config/clients.example.yaml` to `config/clients.local.yaml` and `config/ac
 REGDESK_LOCAL_USER=you@example.com
 REGDESK_API_TOKEN=a-long-random-value
 ```
+
+## Try it with the sample firms
+
+```bash
+python sample/build.py           # writes 11 PDF, Word, Excel and CSV files
+cp sample/sample.env .env
+python ingest_documents.py
+python gradio_ui.py
+```
+
+Juniper Quay Securities and Tallow Ridge Advisers are made up. The SEC rules are public text from [ecfr.gov](https://www.ecfr.gov).
 
 ## Use
 
@@ -57,10 +108,10 @@ Off by default. A firm that has approved a service can set `REGDESK_LLM_PROVIDER
 
 ## Limits
 
-- Listed sources are the passages the model was given. Nothing yet checks that each statement is supported by the passage it cites.
+- The source check compares wording, not meaning. A statement can share a passage's words and still get it wrong.
+- The model sometimes says something isn't covered when it is.
 - Word files have no fixed pages, so their citations say so. Scanned PDFs need text recognition first.
 - Jobs live in memory and are lost on restart. The files stay.
-- There is no evaluation set yet.
 
 ## Tests
 
@@ -69,4 +120,8 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-They use made-up firms and a stand-in model, so they need no downloads.
+They use made-up firms and a stand-in model, so they need no downloads. `eval/run.py` is the one that uses the real model.
+
+## How it was built
+
+I set the requirements, designed the system, and reviewed and tested it. AI coding agents wrote most of the code.

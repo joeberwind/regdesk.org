@@ -1,0 +1,353 @@
+{
+  "score": {
+    "questions answered correctly": [
+      15,
+      16
+    ],
+    "right file shown": [
+      15,
+      16
+    ],
+    "right file cited by the model itself": [
+      12,
+      16
+    ],
+    "unanswerable questions declined": [
+      4,
+      6
+    ],
+    "made-up answers not flagged": [
+      0,
+      6
+    ],
+    "draft statements with a source": [
+      54,
+      85
+    ]
+  },
+  "model": "mistral-7b-instruct-v0.1.Q5_K_M.gguf",
+  "search": [
+    16,
+    16
+  ],
+  "covered": [
+    {
+      "client": "juniper_quay",
+      "question": "Who must approve AI output before a customer sees it?",
+      "answer": "A registered principal must approve any artificial intelligence output before it goes to a customer [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "juniper_quay",
+      "question": "Can staff put account numbers into an approved AI tool?",
+      "answer": "No, staff may not put customer names, account numbers or tax identification numbers into any artificial intelligence tool, including tools on the approved list [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "juniper_quay",
+      "question": "How often is the approved tools list reviewed?",
+      "answer": "The approved tools list is reviewed every quarter [1]. [check source] [3, matched]",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": false
+    },
+    {
+      "client": "juniper_quay",
+      "question": "When are AI prompts and outputs saved?",
+      "answer": "AI prompts and outputs are saved in the firm's records system on the day they are created [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "juniper_quay",
+      "question": "How quickly must staff report exposed customer information to the incident desk?",
+      "answer": "Staff must tell the incident desk within one hour if customer information may have been exposed [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "juniper_quay",
+      "question": "How soon must a representative disclose a conflict of interest to their supervisor?",
+      "answer": "A representative must disclose any conflict of interest to their supervisor in writing within two business days of learning about it [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "juniper_quay",
+      "question": "What is Larkspur Draft approved for?",
+      "answer": "Larkspur Draft is approved for first drafts of marketing copy [2]. [check source] [1, matched]",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": false
+    },
+    {
+      "client": "juniper_quay",
+      "question": "How long must a broker-dealer keep copies of business communications it sent?",
+      "answer": "Not covered in the documents provided.",
+      "right": false,
+      "right_source": false,
+      "model_cited_it": false
+    },
+    {
+      "client": "juniper_quay",
+      "question": "What does Regulation Best Interest say about sales contests and quotas?",
+      "answer": "Regulation Best Interest prohibits sales contests, sales quotas, bonuses, and non-cash compensation that are based on the sales of specific securities or specific types of securities within a limited period of time [2(D)].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "Which AI tool does the firm allow?",
+      "answer": "The firm allows one artificial intelligence tool, a meeting notes assistant [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "How many sets of notes are tested each quarter, and by whom?",
+      "answer": "The firm tests a sample of twenty sets of notes each quarter [1]. The chief compliance officer, Desmond Okafor-Lindqvist, is responsible for testing the notes [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "When must employees report personal trades?",
+      "answer": "Employees of Tallow Ridge Advisers must report personal trades within ten days after the end of each quarter [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "How long does the firm keep client agreements?",
+      "answer": "The firm keeps client agreements for six years, one year longer than its minimum [1].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "What is the risk rating of Copperline Storage?",
+      "answer": "The risk rating of Copperline Storage is High [2]. [check source] [1, matched]",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": false
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "How often must an adviser review its compliance policies under the SEC rule?",
+      "answer": "An adviser must review its compliance policies and procedures annually [2].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "How soon must a service provider tell the firm about a breach of customer information?",
+      "answer": "A service provider must tell the firm about a breach of customer information as soon as possible, but no later than 72 hours after becoming aware that a breach in security has occurred resulting in [4].",
+      "right": true,
+      "right_source": true,
+      "model_cited_it": true
+    }
+  ],
+  "not_covered": [
+    {
+      "client": "juniper_quay",
+      "question": "How many hours of AI training must each employee complete?",
+      "answer": "The passages do not provide information on how many hours of AI training must each employee complete. [no source]",
+      "declined": true,
+      "flagged": true
+    },
+    {
+      "client": "juniper_quay",
+      "question": "What is the fine for a representative who breaks the AI policy?",
+      "answer": "Not covered in the documents provided.",
+      "declined": true,
+      "flagged": false
+    },
+    {
+      "client": "juniper_quay",
+      "question": "Which AI tool does Tallow Ridge Advisers allow?",
+      "answer": "Tallow Ridge Advisers allows the Harborlight Notes AI tool for internal meeting notes [3]. [check source]",
+      "declined": false,
+      "flagged": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "Who leads the firm's AI ethics committee?",
+      "answer": "The firm's AI ethics committee is not mentioned in the provided documents. [1] [check source]",
+      "declined": true,
+      "flagged": true
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "What is the yearly budget for AI tools?",
+      "answer": "Not covered in the documents provided.",
+      "declined": true,
+      "flagged": false
+    },
+    {
+      "client": "tallow_ridge",
+      "question": "What code word did the firm choose for its AI project?",
+      "answer": "The firm chose \"Tallow\" as the code word for its AI project [1]. [check source]",
+      "declined": false,
+      "flagged": true
+    }
+  ],
+  "drafts": [
+    {
+      "client": "juniper_quay",
+      "kind": "memo",
+      "seconds": 110,
+      "statements": 24,
+      "cited": 9,
+      "matched": 0,
+      "check": 1,
+      "none": 14,
+      "text": "Risk Memo: Use of AI Systems at Juniper Quay Securities\n\nExecutive Summary:\nJuniper Quay Securities (JQS) uses artificial intelligence (AI) systems to assist its staff in various tasks, such as preparing customer recommendations and reviewing risk management controls. [no source] This risk memo outlines the risks identified in the use of AI systems at JQS, as well as recommended controls to mitigate these risks. [no source]\n\nRules Referenced:\n\n* Juniper Quay Securities' Artificial Intelligence Policy [1]\n* Broker-Dealer Records Rule [2]\n* Adviser Records Rule [4]\n* Juniper Quay Securities' Supervisory Procedures [5]\n* Adviser Records Rule [6]\n* Broker-Dealer Records Rule [7]\n* Adviser Compliance Program Rule [8]\n* Customer Information Protection Rule [9]\n* Adviser Records Rule [10]\n* Customer Information Protection Rule [11] [check source] [9, matched]\n\nRisks Identified:\n\n1. Security Risks: The use of AI systems may introduce new security risks, such as the potential for unauthorized access to customer information or the loss of data stored on electronic storage media. [no source]\n2. Compliance Risks: The use of AI systems may lead to non-compliance with regulatory requirements, such as the failure to maintain and preserve records or the inability to disclose conflicts of interest to supervisors. [no source]\n3. Operational Risks: The use of AI systems may introduce operational risks, such as the potential for errors or biases in the output of the system, which could impact customer recommendations or risk management controls. [no source]\n4. Legal and Regulatory Risks: The use of AI systems may expose JQS to legal and regulatory risks, such as the failure to comply with data protection laws or the potential for liability in case of errors or biases in the output of the system. [no source]\n\nRecommended Controls:\n\n1. Security Controls: JQS should implement security controls to protect customer information and electronic storage media from unauthorized access, loss, or theft. [no source] This may include implementing access controls, encryption, and regular backups. [no source]\n2. Compliance Controls: JQS should establish and maintain policies and procedures to ensure compliance with regulatory requirements, such as the maintenance and preservation of records and the disclosure of conflicts of interest to supervisors. [no source]\n3. Operational Controls: JQS should implement operational controls to ensure the accuracy and reliability of AI systems, such as conducting regular testing and audits, and implementing procedures for addressing errors or biases in the output of the system. [no source]\n4. Legal and Regulatory Controls: JQS should ensure that its use of AI systems complies with all relevant legal and regulatory requirements, such as data protection laws and securities regulations. [no source] This may include engaging external counsel to review and advise on compliance matters. [no source]\n\nConclusions and Next Steps:\nThe use of AI systems at JQS presents both opportunities and risks that must be carefully managed. [no source] To mitigate these risks, JQS should implement the recommended controls outlined in this risk memo and regularly review and update its policies and procedures to ensure ongoing compliance with relevant laws and regulations. [no source]",
+      "sources": [
+        "[1] juniper-ai-policy.docx, Word file, no page numbers",
+        "[2] broker-dealer-records.pdf, page 5 (public library)",
+        "[3] juniper-approved-tools.xlsx, sheet Sheet",
+        "[4] adviser-records.pdf, page 8 (public library)",
+        "[5] juniper-supervision.pdf, page 1",
+        "[6] adviser-records.pdf, page 3 (public library)",
+        "[7] broker-dealer-records.pdf, page 2 (public library)",
+        "[8] adviser-compliance-program.pdf, page 1 (public library)",
+        "[9] customer-information.pdf, page 1 (public library)",
+        "[10] adviser-records.pdf, page 7 (public library)",
+        "[11] customer-information.pdf, page 2 (public library)"
+      ]
+    },
+    {
+      "client": "juniper_quay",
+      "kind": "checklist",
+      "seconds": 49,
+      "statements": 6,
+      "cited": 6,
+      "matched": 0,
+      "check": 0,
+      "none": 0,
+      "text": "Supervisory Checklist for AI Tool Use by Broker-Dealers and Investment Advisers\n\n1. Review of AI output:\n* Review any AI output before it goes to a customer by a registered principal [1].\n* Record the date, tool used, and any changes made in the review [1].\n2. Communications and marketing:\n* Save prompts and outputs used to prepare a customer recommendation in the firm's records system on the day they are created [1].\n3. Recordkeeping and retention:\n* Review and approve policies and procedures for AI tool use annually [2].\n* Designate an individual responsible for administering the policies and procedures [2].\n4. Training and attestations:\n* Not covered in the documents provided.\n5. Conflicts and disclosure:\n* Staff may not paste customer names, account numbers or tax identification numbers into any AI tool [1].\n6. Prohibited uses and escalation:\n* Not covered in the documents provided.",
+      "sources": [
+        "[1] juniper-ai-policy.docx, Word file, no page numbers",
+        "[2] adviser-compliance-program.pdf, page 1 (public library)",
+        "[3] juniper-supervision.pdf, page 1",
+        "[4] adviser-records.pdf, page 1 (public library)",
+        "[5] juniper-approved-tools.xlsx, sheet Sheet",
+        "[6] broker-dealer-records.pdf, page 9 (public library)",
+        "[7] broker-dealer-records.pdf, page 12 (public library)",
+        "[8] adviser-records.pdf, page 3 (public library)",
+        "[9] adviser-records.pdf, page 8 (public library)",
+        "[10] broker-dealer-records.pdf, page 5 (public library)",
+        "[11] adviser-records.pdf, page 1 (public library)"
+      ]
+    },
+    {
+      "client": "juniper_quay",
+      "kind": "wsp",
+      "seconds": 54,
+      "statements": 7,
+      "cited": 6,
+      "matched": 0,
+      "check": 1,
+      "none": 0,
+      "text": "Addendum to Written Supervisory Procedures (WSP) of Juniper Quay Securities\n\n1. Overview and permitted uses:\n* Staff may use only the artificial intelligence tools on the approved tools list [1].\n* The operations manager keeps the list and reviews it every quarter [1].\n* A registered principal must review and approve any artificial intelligence output before it goes to a customer [1].\n* Staff may not paste customer names, account numbers or tax identification numbers into any artificial intelligence tool, including tools on the approved list [1].\n2. Supervisory responsibilities and required reviews:\n* A registered principal must review and approve any artificial intelligence output before it goes to a customer [1].\n3. Recordkeeping and retention:\n* Prompts and outputs used to prepare a customer recommendation are saved in the firm's records system on the day they are created [2]. [check source] [1, matched]\n4. Conflict disclosures and attestations:\n* Staff must disclose any conflict of interest to their supervisor in writing within two business days of learning about it [5].\n5. Training and governance:\n* Not covered in the documents provided.\n6. Prohibited practices and enforcement:\n* Not covered in the documents provided.",
+      "sources": [
+        "[1] juniper-ai-policy.docx, Word file, no page numbers",
+        "[2] broker-dealer-records.pdf, page 5 (public library)",
+        "[3] juniper-approved-tools.xlsx, sheet Sheet",
+        "[4] adviser-records.pdf, page 3 (public library)",
+        "[5] juniper-supervision.pdf, page 1",
+        "[6] adviser-records.pdf, page 7 (public library)",
+        "[7] adviser-records.pdf, page 8 (public library)",
+        "[8] customer-information.pdf, page 3 (public library)",
+        "[9] adviser-compliance-program.pdf, page 1 (public library)",
+        "[10] broker-dealer-records.pdf, page 7 (public library)",
+        "[11] adviser-records.pdf, page 1 (public library)"
+      ]
+    },
+    {
+      "client": "tallow_ridge",
+      "kind": "memo",
+      "seconds": 75,
+      "statements": 22,
+      "cited": 12,
+      "matched": 0,
+      "check": 3,
+      "none": 7,
+      "text": "Executive Summary:\nTallow Ridge Advisers uses an AI tool, a meeting notes assistant, to assist advisers in taking notes during client meetings. [no source] The firm has implemented controls to ensure that the use of this tool is compliant with relevant regulations and policies. [no source] However, there are risks associated with the use of AI systems that need to be addressed. [no source]\n\nRules Referenced:\n[1] Tallow Ridge Advisers: Artificial Intelligence Policy\n[2] Broker-Dealer Records\n[3] Vendor Risk Rating\n[4] Adviser Records\n[5] Tallow Ridge Advisers: Compliance Manual\n[6] Form ADV\n[7] Broker-Dealer Records\n[8] Adviser Compliance Program\n[9] Customer Information\n[10] Proxy Voting Records [check source]\n[11] Customer Information\n\nRisks Identified:\nThe risks associated with the use of AI systems include:\n\n* Medium risk rating for the meeting notes assistant [3].\n* High risk rating for client file storage [3].\n* Lack of coverage in the documents provided regarding the use of other AI tools or systems. [no source]\n\nRecommended Controls:\nTo address these risks, the following recommended controls should be implemented:\n\n* Regularly review and update the firm's AI policy to ensure it remains compliant with relevant regulations and best practices [1]. [check source]\n* Implement additional controls for client file storage, such as encryption or access restrictions, to mitigate the high risk rating [3]. [check source]\n* Conduct a thorough assessment of the firm's use of other AI tools or systems to identify any potential risks and implement appropriate controls [Not covered in the documents provided].\n\nConclusions and Next Steps:\nThe use of AI systems can bring significant benefits to investment advisers, but it also presents unique risks that need to be carefully managed. [no source] By implementing recommended controls and regularly reviewing and updating policies, Tallow Ridge Advisers can ensure that its use of AI tools is compliant with relevant regulations and best practices. [no source] The next step should be to conduct a thorough assessment of the firm's use of other AI tools or systems to identify any potential risks and implement appropriate controls. [no source]",
+      "sources": [
+        "[1] tallow-ai-policy.docx, Word file, no page numbers",
+        "[2] broker-dealer-records.pdf, page 5 (public library)",
+        "[3] tallow-vendors.csv, CSV file",
+        "[4] adviser-records.pdf, page 8 (public library)",
+        "[5] tallow-manual.pdf, page 1",
+        "[6] adviser-records.pdf, page 3 (public library)",
+        "[7] broker-dealer-records.pdf, page 2 (public library)",
+        "[8] adviser-compliance-program.pdf, page 1 (public library)",
+        "[9] customer-information.pdf, page 1 (public library)",
+        "[10] adviser-records.pdf, page 7 (public library)",
+        "[11] customer-information.pdf, page 2 (public library)"
+      ]
+    },
+    {
+      "client": "tallow_ridge",
+      "kind": "checklist",
+      "seconds": 53,
+      "statements": 9,
+      "cited": 8,
+      "matched": 0,
+      "check": 1,
+      "none": 0,
+      "text": "Supervisory Checklist for Tallow Ridge Advisers' Use of AI Tools\n\n1. Review of AI output:\n* The chief compliance officer, Desmond Okafor-Lindqvist, tests a sample of twenty sets of notes each quarter [2]. [check source] [1, matched]\n* All other AI tools are blocked on firm computers [1].\n2. Communications and marketing:\n* Advisers must tell a client before the notes assistant records a meeting [1].\n3. Recordkeeping and retention:\n* The firm reviews its compliance program every March and keeps a written summary of what it found and what it changed [3].\n* Employees report personal trades within ten days after the end of each quarter [3].\n* The firm keeps client agreements, advice records and correspondence for six years, one year longer than its minimum [3].\n* If a laptop or phone is lost, the employee calls the security line at once, and the device is wiped remotely [3].\n4. Training and attestations:\nNot covered in the documents provided.\n5. Conflicts and disclosure:\nNot covered in the documents provided.\n6. Prohibited uses and escalation:\n* The firm allows one artificial intelligence tool, a meeting notes assistant [1].\n* All other tools are blocked on firm computers [1].",
+      "sources": [
+        "[1] tallow-ai-policy.docx, Word file, no page numbers",
+        "[2] adviser-compliance-program.pdf, page 1 (public library)",
+        "[3] tallow-manual.pdf, page 1",
+        "[4] adviser-records.pdf, page 1 (public library)",
+        "[5] tallow-vendors.csv, CSV file",
+        "[6] broker-dealer-records.pdf, page 9 (public library)",
+        "[7] broker-dealer-records.pdf, page 12 (public library)",
+        "[8] adviser-records.pdf, page 3 (public library)",
+        "[9] adviser-records.pdf, page 8 (public library)",
+        "[10] broker-dealer-records.pdf, page 5 (public library)",
+        "[11] adviser-records.pdf, page 1 (public library)"
+      ]
+    },
+    {
+      "client": "tallow_ridge",
+      "kind": "wsp",
+      "seconds": 80,
+      "statements": 17,
+      "cited": 10,
+      "matched": 3,
+      "check": 0,
+      "none": 4,
+      "text": "WSP Addendum: Artificial Intelligence Use\n\n1. Overview and Permitted Uses\nTallow Ridge Advisers allows the use of one artificial intelligence tool, a meeting notes assistant [1]. All other tools are blocked on firm computers. [1, matched] Advisers must tell a client before the notes assistant records a meeting. [1, matched] If the client says no, the adviser takes notes by hand. [1, matched] An adviser corrects the notes within three business days and files them in the client's folder [1].\n2. Supervisory Responsibilities and Required Reviews\nThe chief compliance officer, Desmond Okafor-Lindqvist, tests a sample of twenty sets of notes each quarter to ensure the accuracy of the meeting notes assistant [1].\n3. Recordkeeping and Retention\nTallow Ridge Advisers reviews its compliance program every March and keeps a written summary of what it found and what it changed [3]. Employees report personal trades within ten days after the end of each quarter [3]. The firm keeps client agreements, advice records and correspondence for six years, one year longer than its minimum [3]. If a laptop or phone is lost, the employee calls the security line at once, and the device is wiped remotely [3].\n4. Conflict Disclosures and Attestations\nTallow Ridge Advisers does not have any specific requirements for conflict disclosures and attestations related to AI use. [no source]\n5. Training and Governance\nTallow Ridge Advisers provides training on the proper use of the meeting notes assistant [1]. The firm has a written governance structure in place to oversee the use of AI tools [not covered in the documents provided].\n6. Prohibited Practices and Enforcement\nTallow Ridge Advisers does not have any specific prohibited practices related to AI use. [no source] However, the firm's policies and procedures regarding the use of AI tools are subject to annual review and the designation of a chief compliance officer responsible for administering them [9]. The term \"designated executive officer\" and \"designated officer\" are defined in the broker-dealer records section [10].\n\nNote: This addendum is based on the provided documents and does not cover all aspects of AI use. [no source] Additional policies and procedures may be necessary to ensure compliance with applicable laws and regulations. [no source]",
+      "sources": [
+        "[1] tallow-ai-policy.docx, Word file, no page numbers",
+        "[2] broker-dealer-records.pdf, page 5 (public library)",
+        "[3] tallow-manual.pdf, page 1",
+        "[4] adviser-records.pdf, page 3 (public library)",
+        "[5] tallow-vendors.csv, CSV file",
+        "[6] adviser-records.pdf, page 7 (public library)",
+        "[7] adviser-records.pdf, page 8 (public library)",
+        "[8] customer-information.pdf, page 3 (public library)",
+        "[9] adviser-compliance-program.pdf, page 1 (public library)",
+        "[10] broker-dealer-records.pdf, page 7 (public library)",
+        "[11] adviser-records.pdf, page 1 (public library)"
+      ]
+    }
+  ]
+}

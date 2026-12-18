@@ -108,7 +108,8 @@ def make(kind: str, messages: list, client_id: str, request: gr.Request):
         logger.exception("Drafting failed")
         return [*messages, note("assistant", "Drafting failed. See the server log.")], None
     sources = "\n".join(source_line(s) for s in result.sources) or "None found."
-    return [*messages, note("assistant", f"{KINDS[kind]}\n\n{result.text}\n\nSources:\n{sources}")], str(path)
+    parts = [KINDS[kind], result.summary, result.text, f"Sources:\n{sources}"]
+    return [*messages, note("assistant", "\n\n".join(p for p in parts if p))], str(path)
 
 
 def build() -> gr.Blocks:
