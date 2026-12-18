@@ -1,0 +1,7 @@
+# Copy to config/clients.local.yaml, which git ignores, and list your own files there.
+# The firms below are made up. "global_context" means public material shared by every client.
+juniper-policy.docx: juniper_quay
+juniper-supervision.pdf: juniper_quay
+tallow-manual.pdf: tallow_ridge
+sec-reg-bi.pdf: global_context
+sec-records-rule.docx: global_context

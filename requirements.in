@@ -1,0 +1,23 @@
+# Edit this file, then run: uv pip compile requirements.in -o requirements.txt --python-version 3.12
+langchain==0.2.17
+langchain-community==0.2.19
+langchain-core==0.2.43
+langchain-chroma==0.1.4
+langchain-huggingface==0.0.3
+chromadb==0.5.23
+transformers==4.46.3
+sentence-transformers==3.2.1
+numpy<2
+fastapi
+uvicorn
+gradio>=5.30,<6
+pydantic-settings
+pyjwt[crypto]
+httpx
+pyyaml
+python-docx
+docx2txt
+pypdf
+openpyxl
+loguru
+posthog<4  # newer ones break chromadb 0.5

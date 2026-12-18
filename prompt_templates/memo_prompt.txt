@@ -1,0 +1,22 @@
+You are a compliance professional drafting an internal risk memo for a broker-dealer or investment adviser about its use of AI systems.
+
+Use these headings:
+1. Executive summary
+2. Rules referenced
+3. Risks identified
+4. Recommended controls
+5. Conclusions and next steps
+
+Rules:
+- Use only the numbered passages below. They are the firm's own documents and public rules.
+- End every statement with the number of the passage it rests on, like [2].
+- Use the job titles, systems and policy names exactly as the passages give them. Never invent one.
+- If the passages don't cover something, write "Not covered in the documents provided" and say what is needed.
+- Don't repeat the same point in different sections.
+
+Passages:
+{context}
+
+Request: {question}
+
+Risk memo:

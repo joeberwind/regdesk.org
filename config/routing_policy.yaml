@@ -1,0 +1,166 @@
+version: 1
+defaults:
+  model: "mistral-7b-instruct-v0.1.Q5_K_M.gguf"
+  max_input_tokens: 5192
+  max_output_tokens: 3000
+  temperature: 0.0
+  top_p: 0.9
+  cost_cap_usd: 0.10
+  latency_cap_ms: 60000
+  retrieval:
+    collections:
+      - "regdesk_global"
+      - "regdesk_client"
+    k: 8
+    mmr_lambda: 0.5
+  packaging:
+    artifact_name: "package.zip"
+    include:
+      - "tmp_output.docx"
+      - "retrieval.json"
+  reflection:
+    enabled: true
+    rubric_id: "compliance_minimal"
+    max_passes: 1
+  logging:
+    audit: true
+    fields:
+      - "route_id"
+      - "client_slug"
+      - "requested_task"
+      - "collections"
+      - "prompt_template"
+      - "reflection_score"
+      - "citations_count"
+      - "cost_estimate_usd"
+      - "duration_ms"
+
+routes:
+  - id: "risk_memo"
+    intent:
+      required_any:
+        - "risk memo"
+        - "reg bi memo"
+        - "regulation best interest memo"
+        - "memo"
+    retrieval:
+      collections:
+        - "regdesk_global"
+        - "regdesk_client"
+      k: 8
+    prompt_template: "prompt_templates/memo_prompt.txt"
+    reflection:
+      rubric_id: "memo_rubric_v1"
+    output_schema: "schemas/memo_v1.json"
+
+  - id: "supervisory_checklist"
+    intent:
+      required_any:
+        - "supervisory checklist"
+        - "3110 checklist"
+        - "finra 3110"
+        - "checklist"
+    retrieval:
+      collections:
+        - "regdesk_global"
+        - "regdesk_client"
+      k: 8
+    prompt_template: "prompt_templates/checklist_prompt.txt"
+    reflection:
+      rubric_id: "supervisory_checklist_rubric_v1"
+    output_schema: "schemas/checklist_v1.json"
+
+  - id: "wsp_addendum"
+    intent:
+      required_any:
+        - "wsp"
+        - "written supervisory procedures"
+        - "wsp addendum"
+    retrieval:
+      collections:
+        - "regdesk_global"
+        - "regdesk_client"
+      k: 8
+    prompt_template: "prompt_templates/wsp_prompt.txt"
+    reflection:
+      rubric_id: "wsp_rubric_v1"
+    output_schema: "schemas/wsp_addendum_v1.json"
+
+  - id: "citation_validator"
+    intent:
+      required_any:
+        - "validate citations"
+        - "citation validator"
+        - "source check"
+        - "citation check"
+    model: "mistral-7b-instruct-v0.1.Q5_K_M.gguf"
+    temperature: 0.0
+    retrieval:
+      collections:
+        - "regdesk_global"
+        - "regdesk_client"
+      k: 8
+    prompt_template: "prompt_templates/citation_validator_prompt.txt"
+    reflection:
+      enabled: false
+    output_schema: "schemas/citation_validator_v1.json"
+
+  - id: "bundle_export"
+    intent:
+      required_any:
+        - "export bundle"
+        - "package"
+        - "zip"
+        - "download bundle"
+    no_llm: true
+    packaging:
+      artifact_name: "package.zip"
+      include:
+        - "tmp_output.docx"
+        - "retrieval.json"
+        - "routing_decision.json"
+    output_schema: "schemas/bundle_export_v1.json"
+
+rubrics:
+  compliance_minimal:
+    checks:
+      - id: "sources_present"
+        desc: "At least 3 authoritative citations with inline markers."
+      - id: "scope_control"
+        desc: "No advice beyond SEC/FINRA/Reg BI scope."
+      - id: "claims_grounded"
+        desc: "Every policy claim tied to a cited source."
+
+  memo_rubric_v1:
+    checks:
+      - id: "reg_bi_alignment"
+        desc: "Identifies Reg BI obligations (care, disclosure, conflicts, compliance)."
+      - id: "broker_dealer_context"
+        desc: "Frames risks specific to the client’s operating model."
+      - id: "evidence_trace"
+        desc: "Numbered citations mapped to retrieval.json entries."
+
+  supervisory_checklist_rubric_v1:
+    checks:
+      - id: "finra_3110_mapping"
+        desc: "Checklist sections map to FINRA 3110(a)-(e)."
+      - id: "procedural_steps"
+        desc: "Steps are testable and auditable."
+      - id: "ownership_roles"
+        desc: "RACI or clear role ownership per control."
+
+  wsp_rubric_v1:
+    checks:
+      - id: "policy_vs_procedure"
+        desc: "Separates policy statements from procedures."
+      - id: "exceptions_escalation"
+        desc: "Defines exception handling and escalation."
+      - id: "recordkeeping"
+        desc: "Explicit references to 17a-4 retention."
+
+schemas:
+  memo_v1.json: {}
+  checklist_v1.json: {}
+  wsp_addendum_v1.json: {}
+  citation_validator_v1.json: {}
+  bundle_export_v1.json: {}

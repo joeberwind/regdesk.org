@@ -1,0 +1,24 @@
+# Private: never commit clients, their documents, or anything made from them
+config/*.local.yaml
+documents/
+vectorstore/
+deliverables/
+archive/
+history.jsonl
+.env
+.env.*
+*.docx
+*.pdf
+*.xlsx
+*.csv
+*.gguf
+models/
+logs/
+
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.gradio/

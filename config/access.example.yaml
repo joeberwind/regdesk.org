@@ -1,0 +1,8 @@
+# Copy to config/access.local.yaml, which git ignores. Anyone not covered here is refused.
+# Consultants can work on any client and ask questions. List full email addresses only.
+consultants:
+  - consultant@example.com
+# Client users see only their own firm and can only make documents.
+client_domains:
+  juniperquay.example: juniper_quay
+  tallowridge.example: tallow_ridge
