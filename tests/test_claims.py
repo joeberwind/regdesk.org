@@ -381,6 +381,7 @@ def test_questions_are_for_consultants_and_history_is_private(loaded, model, mon
 def test_web_page_asks_other_sites_for_nothing(loaded):
     with TestClient(gradio_ui.web_app()) as browser:
         reply = browser.get("/")
+        assert browser.get("/favicon.ico").status_code == 200
     assert reply.status_code == 200 and "RegDesk" in reply.text
     assert "default-src 'self'" in reply.headers["content-security-policy"]
     tags = re.findall(r"<(?:link|script|img|iframe)\b[^>]*>", reply.text)

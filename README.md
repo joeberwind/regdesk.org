@@ -1,4 +1,6 @@
-# RegDesk
+<img src="logo.png" alt="AI Compliance Partners" width="200">
+
+# RegDesk.org
 
 A private drafting tool for compliance teams. It drafts a risk memo, a supervisory checklist or a WSP addendum about a firm's use of AI, and lists the sources each draft was given, by file and page. Everything runs on one machine.
 
@@ -6,7 +8,7 @@ The case study is at [regdesk.org](https://regdesk.org/case-study/). `tests/test
 
 **Drafts only. Not legal advice. A qualified person must review everything.**
 
-![RegDesk showing a draft checklist for a made-up firm, with a source number on each statement](docs/screen.jpg)
+![RegDesk.org showing a draft checklist for a made-up firm, with a source number on each statement](docs/screen.jpg)
 
 Read a [full sample draft](docs/sample-checklist.md), exactly as RegDesk wrote it.
 
@@ -125,3 +127,7 @@ They use made-up firms and a stand-in model, so they need no downloads. `eval/ru
 ## How it was built
 
 I set the requirements, designed the system, and reviewed and tested it. AI coding agents wrote most of the code.
+
+## License
+
+[MIT](LICENSE). The SEC rules in `sample/text/shared` are US government works in the public domain.
