@@ -49,6 +49,7 @@ def run(job_id: str, request: CreateJobRequest) -> None:
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
             "seconds": round(time.time() - started, 1), "inputs": request.inputs,
             "route": decision.route_id, "retrieval": decision.retrieval, "model": result.model,
+            "statements": [vars(s) for s in result.statements],
             "sources": result.sources}
         (folder / "retrieval.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
         save_routing_decision(decision, folder)

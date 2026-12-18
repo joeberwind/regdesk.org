@@ -1,0 +1,12 @@
+# Two made-up firms. "global_context" means public material shared by both.
+juniper-ai-policy.docx: juniper_quay
+juniper-supervision.pdf: juniper_quay
+juniper-approved-tools.xlsx: juniper_quay
+tallow-ai-policy.docx: tallow_ridge
+tallow-manual.pdf: tallow_ridge
+tallow-vendors.csv: tallow_ridge
+adviser-compliance-program.pdf: global_context
+adviser-records.pdf: global_context
+broker-dealer-records.pdf: global_context
+customer-information.pdf: global_context
+reg-bi.pdf: global_context

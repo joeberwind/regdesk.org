@@ -4,15 +4,19 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import re
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
 from docx import Document
+from docx.enum.text import WD_COLOR_INDEX
 
+from citations import CHECK_SOURCE, NO_SOURCE
 from rag_backend import KINDS, Result
 from settings import settings
 
+MARKERS = re.compile(f"({re.escape(NO_SOURCE)}|{re.escape(CHECK_SOURCE)})")
 NOTICE = "Draft for review. Not legal advice. A qualified person must check it before use."
 
 
@@ -29,8 +33,14 @@ def write_word(result: Result, path: Path) -> Path:
     doc.add_heading(KINDS[result.kind], 0)
     doc.add_paragraph(f"Client: {result.client_id}")
     doc.add_paragraph(NOTICE)
+    if result.summary:
+        doc.add_paragraph(result.summary)
     for line in result.text.splitlines():
-        doc.add_paragraph(line)
+        paragraph = doc.add_paragraph()
+        for piece in MARKERS.split(line):
+            run = paragraph.add_run(piece)
+            if piece in (NO_SOURCE, CHECK_SOURCE):
+                run.bold, run.font.highlight_color = True, WD_COLOR_INDEX.YELLOW
     doc.add_heading("Sources", 1)
     if not result.sources:
         doc.add_paragraph("None. No documents were found, so nothing above is supported.")

@@ -11,7 +11,7 @@ from pathlib import Path
 import gradio as gr
 import uvicorn
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from loguru import logger
 
 from access import Person, Refused, identify
@@ -108,12 +108,13 @@ def make(kind: str, messages: list, client_id: str, request: gr.Request):
         logger.exception("Drafting failed")
         return [*messages, note("assistant", "Drafting failed. See the server log.")], None
     sources = "\n".join(source_line(s) for s in result.sources) or "None found."
-    return [*messages, note("assistant", f"{KINDS[kind]}\n\n{result.text}\n\nSources:\n{sources}")], str(path)
+    parts = [KINDS[kind], result.summary, result.text, f"Sources:\n{sources}"]
+    return [*messages, note("assistant", "\n\n".join(p for p in parts if p))], str(path)
 
 
 def build() -> gr.Blocks:
-    with gr.Blocks(title="RegDesk", analytics_enabled=False, theme=PLAIN) as demo:
-        gr.Markdown("## RegDesk\nDrafts for review. Not legal advice.")
+    with gr.Blocks(title="RegDesk.org", analytics_enabled=False, theme=PLAIN) as demo:
+        gr.Markdown("## RegDesk.org\nDrafts for review. Not legal advice.")
         client = gr.Dropdown(choices=[], label="Client")
         chat = gr.Chatbot(type="messages", label="Drafts and answers", allow_tags=False)
         question = gr.Textbox(placeholder="Ask a question (consultants only)", show_label=False)
@@ -145,6 +146,10 @@ def web_app() -> FastAPI:
         response.headers["content-security-policy"] = POLICY
         response.headers["referrer-policy"] = "no-referrer"
         return response
+
+    @app.get("/favicon.ico")
+    def icon():
+        return FileResponse(Path(__file__).parent / "favicon.ico")
 
     return gr.mount_gradio_app(app, build(), path="", show_api=False)
 

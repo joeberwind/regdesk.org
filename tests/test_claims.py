@@ -124,14 +124,14 @@ def test_the_switch_can_call_a_hosted_model(loaded, monkeypatch):
 
     def post(url, **kwargs):
         sent.update(url=url, **kwargs)
-        return httpx.Response(200, json={"choices": [{"message": {"content": "Hosted draft [1]"}}]},
+        return httpx.Response(200, json={"choices": [{"message": {"content": "Hosted draft"}}]},
                               request=httpx.Request("POST", url))
 
     for name, value in {"llm_provider": "hosted", "hosted_url": "https://ai.example/v1",
                         "hosted_model": "m", "hosted_key": "k"}.items():
         monkeypatch.setattr(settings, name, value)
     monkeypatch.setattr(llm_provider.httpx, "post", post)
-    assert generate("memo", "juniper_quay").text == "Hosted draft [1]"
+    assert generate("memo", "juniper_quay").text == "Hosted draft"
     assert sent["url"] == "https://ai.example/v1/chat/completions" and sent["json"]["temperature"] == 0
 
 
@@ -381,6 +381,7 @@ def test_questions_are_for_consultants_and_history_is_private(loaded, model, mon
 def test_web_page_asks_other_sites_for_nothing(loaded):
     with TestClient(gradio_ui.web_app()) as browser:
         reply = browser.get("/")
+        assert browser.get("/favicon.ico").status_code == 200
     assert reply.status_code == 200 and "RegDesk" in reply.text
     assert "default-src 'self'" in reply.headers["content-security-policy"]
     tags = re.findall(r"<(?:link|script|img|iframe)\b[^>]*>", reply.text)

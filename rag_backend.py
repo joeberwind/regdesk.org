@@ -6,7 +6,8 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from clients import require_client
+from citations import Statement, mark, summary
+from clients import GLOBAL, require_client
 from providers.llm_provider import CONTEXT_TOKENS, OUTPUT_TOKENS, get_model
 from stores import retrieve
 
@@ -24,6 +25,11 @@ class Result:
     text: str
     model: str
     passages: list[Document] = field(default_factory=list)
+    statements: list[Statement] = field(default_factory=list)
+
+    @property
+    def summary(self) -> str:
+        return summary(self.statements)
 
     @property
     def sources(self) -> list[dict]:
@@ -45,6 +51,13 @@ def fit(passages: list[Document], template: str, question: str) -> list[Document
     return kept
 
 
+def evidence(client_id: str, passages: list[Document]) -> list[str]:
+    """What the checker compares a draft with. A firm's own documents don't always repeat its name."""
+    own = client_id.replace("_", " ").replace("-", " ")
+    return [f"{'' if d.metadata['owner'] == GLOBAL else own} {d.metadata['source']}. {d.page_content}"
+            for d in passages]
+
+
 def generate(kind: str, client_id: str, question: str = "") -> Result:
     if kind not in KINDS:
         raise ValueError("unknown document type")
@@ -60,4 +73,5 @@ def generate(kind: str, client_id: str, question: str = "") -> Result:
     model = get_model()
     if model is None:
         return Result(kind, client_id, f"{NO_MODEL}\n\n{prompt}", "none", passages)
-    return Result(kind, client_id, model.write(prompt), model.name, passages)
+    text, statements = mark(model.write(prompt), evidence(client_id, passages))
+    return Result(kind, client_id, text, model.name, passages, statements)
